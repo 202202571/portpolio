@@ -7,6 +7,7 @@
   <meta name="description" content="클라우드와 데이터베이스를 활용해 직접 서비스를 설계·구현하는 개발자 김종훈의 포트폴리오">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/guestbook.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -100,8 +101,8 @@
         <p id="gb-name-err" class="err"></p>
 
         <label for="gb-message">메시지</label>
-        <textarea id="gb-message" name="message" rows="3" maxlength="200" aria-describedby="gb-message-err"></textarea>
-        <p id="gb-message-err" class="err"></p>
+        <textarea id="gb-message" name="message" rows="3" maxlength="200" aria-describedby="gb-msg-err"></textarea>
+        <p id="gb-msg-err" class="err"></p>
 
         <button type="submit">등록</button>
         <p id="gb-status" class="ok" role="status"></p>

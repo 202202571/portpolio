@@ -1,5 +1,3 @@
-import { createGuestbook, listGuestbooks, validateGuestbook } from './guestbook-api.js';
-
 const $ = (sel) => document.querySelector(sel);
 
 // 사용자·외부 데이터를 innerHTML에 넣기 전에 반드시 거칠 것
@@ -67,74 +65,4 @@ dialog.addEventListener('close', () => {
   lastTrigger.focus({ preventScroll: true });
 });
 
-/* ---------- S05 방명록 ---------- */
-const PAGE_SIZE = 10;
-const form = $('#gb-form');
-const nameInput = $('#gb-name');
-const msgInput = $('#gb-message');
-const gbList = $('#gb-list');
-const moreBtn = $('#gb-more');
-const statusEl = $('#gb-status');
-let nextToken = null;
-
-const fmtDate = (iso) => new Date(iso).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
-const renderEntry = (g) => `
-  <li>
-    <div class="meta"><strong>${esc(g.name)}</strong><time datetime="${esc(g.createdAt)}">${esc(fmtDate(g.createdAt))}</time></div>
-    <p>${esc(g.message)}</p>
-  </li>`;
-
-async function loadGuestbook(reset = false) {
-  if (reset) nextToken = null;
-  try {
-    const res = await listGuestbooks({ limit: PAGE_SIZE, nextToken });
-    const html = res.items.map(renderEntry).join('');
-    if (reset) gbList.innerHTML = html;
-    else gbList.insertAdjacentHTML('beforeend', html);
-    nextToken = res.nextToken;
-    moreBtn.hidden = !nextToken;
-    if (!gbList.children.length) gbList.innerHTML = '<li class="empty">첫 방명록을 남겨 주세요.</li>';
-  } catch (err) {
-    console.error(err);
-    statusEl.textContent = '방명록을 불러오지 못했습니다.';
-  }
-}
-
-function showErrors(errors) {
-  for (const [field, input] of [['name', nameInput], ['message', msgInput]]) {
-    $(`#gb-${field}-err`).textContent = errors[field] ?? '';
-    input.setAttribute('aria-invalid', String(Boolean(errors[field])));
-  }
-}
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  statusEl.textContent = '';
-  const data = { name: nameInput.value, message: msgInput.value };
-  const errors = validateGuestbook(data);
-  showErrors(errors);
-  if (errors.name || errors.message) {
-    (errors.name ? nameInput : msgInput).focus();
-    return;
-  }
-
-  const btn = form.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  try {
-    await createGuestbook(data);
-    form.reset();
-    statusEl.textContent = '등록되었습니다';
-    await loadGuestbook(true); // 새 글이 맨 위에 오도록 첫 페이지부터 다시
-  } catch (err) {
-    console.error(err);
-    if (err.errors) showErrors(err.errors);
-    else $('#gb-message-err').textContent = '저장에 실패했습니다. 잠시 후 다시 시도해 주세요.';
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-moreBtn.addEventListener('click', () => loadGuestbook());
-
 loadProjects();
-loadGuestbook(true);
