@@ -1,5 +1,5 @@
 const GQL_URL = "https://yx7k273tfzdlddvk5kbfyurbxy.appsync-api.ap-northeast-2.amazonaws.com/graphql";
-const API_KEY = "da2-여기에_키_붙여넣기";
+const API_KEY = "da2-qof44p3p7nb2nojpvjqspo7woe";
 
 const CREATE = `mutation($name:String!,$message:String!){
   createGuestbook(name:$name,message:$message){ id name message createdAt } }`;
