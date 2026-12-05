@@ -130,12 +130,6 @@ textarea { resize: vertical; }
 .contact { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .contact span { display: inline-block; width: 80px; font-weight: 600; }
 
-/* S05 방명록 */
-.gb-list { list-style: none; padding: 0; margin: 24px 0 16px; display: grid; gap: 12px; }
-.gb-list li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-.gb-list .meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-.gb-list time { color: var(--muted); font-size: .8rem; }
-.gb-list p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .empty { color: var(--muted); }
 
 /* 상세 창 */
